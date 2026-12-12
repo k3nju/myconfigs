@@ -245,19 +245,14 @@
 	;; for tramp
 	(setq enable-remote-dir-locals t)
 
-	;;; elisp user site
-	(let* ((default-directory (expand-file-name "lisp" user-emacs-directory)))
-		(add-to-list 'load-path default-directory)
-		(when (file-exists-p default-directory)
-			(normal-top-level-add-subdirs-to-load-path))
-		;; separate auto-saved
-		(setq custom-file (expand-file-name "0-auto-saved-custom.el" default-directory)))
-
+	;;; custom file
+	(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 
 	;;; miscs
+	;; create user-lisp dir(>= emacs 31.1)
+	(mkdir user-lisp-directory t)
 	;; https://www.reddit.com/r/emacs/comments/q0kmw3/psa_sentenceenddoublespace/
 	(setq-default sentence-end-double-space nil)
-
 
 	;;; helpers
 	(defun my/add-before-save-hook (f)
@@ -1689,13 +1684,13 @@
 	(load-theme 'ef-winter t))
 
 
-;;; load customizations
+;;; load user-lisp files
 (mapc
  #'load
  (sort
 	(directory-files
-	 ;; ~/.emacs.d/lisp/
-	 (expand-file-name "lisp" user-emacs-directory) ;
+	 ;; ~/.emacs.d/user-lisp/
+	 user-lisp-directory
 	 ;; fullname
 	 t
 	 ;; regex. e.g.: 10-hoge.el
