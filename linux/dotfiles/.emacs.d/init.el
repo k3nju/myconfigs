@@ -563,11 +563,13 @@
 	 ;; M-/ orig. dabbrev-expand
 	 ("M-/" . undo-fu-only-redo)))
 
+;; NOTE: consider using builtin grep-edit-mode.
 ;; wgrep. materializing grep results
 (use-package wgrep
 	:ensure t
 	:init
 	;; in wgrep mode, C-x C-s will save changes to not only buffers but actual files
+	;; NOTE: grep-edit-mode doesn't have save functionality yet.
 	(setq wgrep-auto-save-buffer t))
 
 ;; vterm. fast terminal
