@@ -1167,7 +1167,16 @@
 
 	;; timestamp
 	(setq-default org-display-custom-times t)
-	(setq org-time-stamp-custom-formats '("<%Y/%m/%d>" . "<%Y/%m/%d %H:%M:%S>")))
+	(setq org-time-stamp-custom-formats '("<%Y/%m/%d>" . "<%Y/%m/%d %H:%M:%S>"))
+
+	;; WORKAROUND: max-mini-window-height vs org-sparse-tree
+	;; unless max-mini-window-height is fixed to 1, the display flickers,
+	;; but setting it to 1 limits the org-sparse-tree menu(actually echo area, not minibuffer)
+	;; to a single line.
+	(defun my/org-sparse-tree-echo-area (orig &rest args)
+		(let ((max-mini-window-height 0.5))
+			(apply orig args)))
+	(advice-add 'org-sparse-tree :around #'my/org-sparse-tree-echo-area))
 
 ;; org-id(builtin)
 (use-package org-id
