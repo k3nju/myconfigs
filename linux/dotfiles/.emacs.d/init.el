@@ -274,41 +274,41 @@
 
 	;;; basic key bindings
 	:bind
-	((:map global-map
-				 ;; disable quoted-insert. TODO: revive C-q?
-				 ("C-q" . nil)
-				 ;; disable suspend-frame
-				 ("C-z" . nil)
-				 ;; disable toggle-input-method
-				 ("C-\\" . nil)
+	(:map global-map
+	  ;; disable quoted-insert. TODO: revive C-q?
+		("C-q" . nil)
+		;; disable suspend-frame
+		("C-z" . nil)
+		;; disable toggle-input-method
+		("C-\\" . nil)
 
-				 ;; move cursor to next window
-				 ("M-n" . my/next-window)
-				 ;; move cursor to previous window
-				 ("M-p" . my/previous-window)
+		;; move cursor to next window
+		("M-n" . my/next-window)
+		;; move cursor to previous window
+		("M-p" . my/previous-window)
 
-				 ;; input method
-				 ("<zenkaku-hankaku>" . (lambda () (interactive) (toggle-input-method)))
+		;; input method
+		("<zenkaku-hankaku>" . (lambda () (interactive) (toggle-input-method)))
 
-				 ;; swap search key bindings
-				 ("C-s" . isearch-forward-regexp)
-				 ("C-r" . isearch-backward-regexp)
-				 ("C-M-s" . isearch-forward)
-				 ("C-M-r" . isearch-backword)
+		;; swap search key bindings
+		("C-s" . isearch-forward-regexp)
+		("C-r" . isearch-backward-regexp)
+		("C-M-s" . isearch-forward)
+		("C-M-r" . isearch-backword)
 
-				 ;; switching buffer
-				 ("C-M-p" . previous-buffer)
-				 ("C-M-n" . next-buffer)
+		;; switching buffer
+		("C-M-p" . previous-buffer)
+		("C-M-n" . next-buffer)
 
-				 ;; personals
-				 ("C-c x r" . (lambda () (interactive) (load-file "~/.emacs.d/init.el"))))
-	 (:map isearch-mode-map
-				 ;; in isearch-mode, japanese-mozc doesn't work well.
-				 ;; set "japanese" to default-input-method as a fallback.
-				 ("<zenkaku-hankaku>" . (lambda ()
-																	(interactive)
-																	(let* ((default-input-method "japanese"))
-																		(isearch-toggle-input-method)))))))
+		;; personals
+		("C-c x r" . (lambda () (interactive) (load-file "~/.emacs.d/init.el")))
+	 :map isearch-mode-map
+		;; in isearch-mode, japanese-mozc doesn't work well.
+		;; set "japanese" to default-input-method as a fallback.
+		("<zenkaku-hankaku>" . (lambda ()
+														 (interactive)
+														 (let* ((default-input-method "japanese"))
+															 (isearch-toggle-input-method))))))
 
 
 ;;; basic packages
@@ -454,8 +454,8 @@
 		(interactive) (rotate-window))
 	:bind
 	(("C-c w" . my/rotate-window)
-	 :repeat-map my/window-rotate-repeat-map
-	 ("w" . my/rotate-window)))
+	 (:repeat-map my/window-rotate-repeat-map
+			("w" . my/rotate-window))))
 
 ;; simple-modeline. modeline customization
 (use-package simple-modeline
@@ -537,7 +537,7 @@
 	:bind
 	(("C-c s" . symbol-overlay-put)
 	 :map symbol-overlay-map
-	 ("C-g" . symbol-overlay-remove-all)))
+	  ("C-g" . symbol-overlay-remove-all)))
 
 ;; iedit. multi-cursor editing
 (use-package iedit
@@ -551,9 +551,9 @@
 	:bind
 	(("C-c g p" . goto-last-change)
 	 ("C-c g n" . goto-last-change-reverse)
-	 :repeat-map my/goto-chg-repeat-map
-	 ("p" . goto-last-change)
-	 ("n" . goto-last-change-reverse)))
+	 (:repeat-map my/goto-chg-repeat-map
+			("p" . goto-last-change)
+			("n" . goto-last-change-reverse))))
 
 ;; undo-fu. undo/redo enhancements
 (use-package undo-fu
@@ -586,8 +586,8 @@
 									(setq-local default-input-method "japanese")))
 	:bind
 	(:map vterm-mode-map
-				("M-n" . my/next-window)
-				("M-p" . my/previous-window)))
+		("M-n" . my/next-window)
+		("M-p" . my/previous-window)))
 
 ;; vterm-toggle. make vterm toggle-able
 (use-package vterm-toggle
@@ -598,7 +598,7 @@
 	(("C-t" . vterm-toggle)
 	 ("C-c C-t" . vterm-toggle-cd)
 	 :map vterm-mode-map
-	 ("C-t" . vterm-toggle)))
+		("C-t" . vterm-toggle)))
 
 ;; eat. pure elisp terminal
 (use-package eat
@@ -754,19 +754,19 @@
 	:if window-system
 	:bind
 	(:map corfu-map
-				;; tab to next entry
-				;;("<tab>" . corfu-next)
+		;; tab to next entry
+		;;("<tab>" . corfu-next)
 
-				;;("C-j" . corfu-complete)
-				;;("C-j" . corfu-expand)
+		;;("C-j" . corfu-complete)
+		;;("C-j" . corfu-expand)
 
-				("M-SPC" . corfu-insert-separator)
-				("C-SPC" . corfu-insert-separator)
+		("M-SPC" . corfu-insert-separator)
+		("C-SPC" . corfu-insert-separator)
 
-				;; NOTE: C-a is bound to corfu-prompt-begging. restore to default.
-				;; it used to work with '([remap corfu-prompt-beginning] . beginning-of-visual-line)'
-				;; but now it has to be beginning-of-visual-line.
-				("C-a" . beginning-of-visual-line))
+		;; NOTE: C-a is bound to corfu-prompt-begging. restore to default.
+		;; it used to work with '([remap corfu-prompt-beginning] . beginning-of-visual-line)'
+		;; but now it has to be beginning-of-visual-line.
+		("C-a" . beginning-of-visual-line))
 	:hook
 	(corfu-mode . (lambda ()
 									(setq-local completion-styles '(my/orderless-in-buffer))))
@@ -845,12 +845,12 @@
 	:after vertico
 	:bind
 	(:map vertico-map
-				;; disable invoking dired by RET. alt, M-RET invokes dired.
-				("RET" . vertico-directory-enter)
-				("C-j" . vertico-directory-enter)
-				("DEL" . vertico-directory-delete-char)
-				("M-DEL" . vertico-directory-delete-word)
-				("C-M-j". vertico-exit-input))
+		;; disable invoking dired by RET. alt, M-RET invokes dired.
+		("RET" . vertico-directory-enter)
+		("C-j" . vertico-directory-enter)
+		("DEL" . vertico-directory-delete-char)
+		("M-DEL" . vertico-directory-delete-word)
+		("C-M-j". vertico-exit-input))
 	:hook
 	(rfn-eshadow-update-overlay . vertico-directory-tidy))
 
@@ -908,14 +908,15 @@
 	 ;; Isearch integration
 	 ("M-s e" . consult-isearch-history)
 	 :map isearch-mode-map
-	 ;;("M-e" . consult-isearch-history) ;; orig. isearch-edit-string
-	 ("M-s h" . consult-isearch-history) ;; orig. isearch-edit-string
-	 ("M-s l" . consult-line) ;; needed by consult-line to detect isearch
-	 ("M-s L" . consult-line-multi) ;; needed by consult-line to detect isearch
-
+		;;("M-e" . consult-isearch-history) ;; orig. isearch-edit-string
+		("M-s h" . consult-isearch-history) ;; orig. isearch-edit-string
+		("M-s l" . consult-line) ;; needed by consult-line to detect isearch
+		("M-s L" . consult-line-multi) ;; needed by consult-line to detect isearch
+		
 	 ;; Minibuffer history
 	 :map minibuffer-local-map
-	 ("M-h" . consult-history))
+		("M-h" . consult-history))
+
 	:hook
 	;; enable preview at point in the *Completion* buffer
 	(completion-list-mode . consult-preview-at-point-mode)
@@ -948,7 +949,7 @@
 	:ensure t
 	:bind
 	(:map minibuffer-local-map
-				("M-A" . marginalia-cycle))
+		("M-A" . marginalia-cycle))
 	:init
 	;; must be :init from official readme
 	(marginalia-mode t))
@@ -986,18 +987,18 @@
 	(("C-c c" . org-capture)
 	 ("C-c l" . org-store-link)
 	 ("C-c a" . org-agenda)
-	 :map org-mode-map
-	 ("M-," . org-mark-ring-goto)
-	 ;; on terminal, "C-," is recognized to ",". on GUI works well.
-	 ;; change "C-c ,"(org-priority) to org-insert-structure-template and
-	 ;; rebind "C-c p" to org-priority
-	 ("C-c ," . org-insert-structure-template)
-	 ("C-c p" . org-priority)
-	 ("C-c f" . org-metaright)
-	 ("C-c b" . org-metaleft)
-	 :repeat-map my/org-repeat-map
-	 ("f" . org-metaright)
-	 ("b" . org-metaleft))
+	 (:map org-mode-map
+		 ("M-," . org-mark-ring-goto)
+		 ;; on terminal, "C-," is recognized to ",". on GUI works well.
+		 ;; change "C-c ,"(org-priority) to org-insert-structure-template and
+		 ;; rebind "C-c p" to org-priority
+		 ("C-c ," . org-insert-structure-template)
+		 ("C-c p" . org-priority)
+		 ("C-c f" . org-metaright)
+		 ("C-c b" . org-metaleft)
+		:repeat-map my/org-repeat-map
+		 ("f" . org-metaright)
+		 ("b" . org-metaleft)))
 	:custom-face
 	;; XXX: setting :extend in :custom-face is not working. using hook to set :extend.
 	(org-level-1 ((t (:extend t :underline t :weight ultra-bold :height 1.5))))
@@ -1229,14 +1230,14 @@
 ;; flymake(builtin). flymake can use eglot as a backend.
 (use-package flymake
 	:bind
-	((:map flymake-mode-map
-				 ("C-c f p" . flymake-goto-prev-error)
-				 ("C-c f n" . flymake-goto-next-error)
-				 ("C-c f d" . flymake-show-buffer-diagnostics)
-				 ("C-c f D" . flymake-show-project-diagnostics))
-	 (:repeat-map my/flymake-repeat-map
-				 ("p" .	flymake-goto-prev-error)
-				 ("n" . flymake-goto-next-error)))
+	(:map flymake-mode-map
+		("C-c f p" . flymake-goto-prev-error)
+		("C-c f n" . flymake-goto-next-error)
+		("C-c f d" . flymake-show-buffer-diagnostics)
+		("C-c f D" . flymake-show-project-diagnostics)
+	 :repeat-map my/flymake-repeat-map
+		("p" .	flymake-goto-prev-error)
+		("n" . flymake-goto-next-error))
 	:hook
 	(prog-mode . flymake-mode)
 	:init
@@ -1313,7 +1314,7 @@
 	(("M-+" . tempel-complete)
 	 ("M-*" . tempel-insert)
 	 :map tempel-map
-	 ("<tab>" . tempel-next))
+		("<tab>" . tempel-next))
 	:hook
 	((prog-mode conf-mode text-mode) . #'my/init-tempel-capf)
 	:init
@@ -1413,9 +1414,8 @@
 		(newline))
 	:bind
 	(:map lisp-interaction-mode-map
-				("C-j" . newline)
-				("M-RET" . my/lisp-eval-print-last-sexp)
-				("C-c RET" . my/lisp-eval-print-last-sexp)))
+		("C-j" . newline)
+		("C-c C-c" . my/lisp-eval-print-last-sexp)))
 
 ;; cc-mode(builtin)
 (use-package cc-mode
@@ -1484,8 +1484,8 @@
 	:ensure t
 	:bind
 	(:map markdown-mode-map
-				("M-n" . my/next-window)
-				("M-p" . my/previous-window))
+		("M-n" . my/next-window)
+		("M-p" . my/previous-window))
 	:custom-face
 	(markdown-header-face-1 ((t (:height 2.0 :weight ultra-bold :inherit markdown-header-face))))
 	(markdown-header-face-2 ((t (:height 1.3 :weight bold :underline t :inherit markdown-header-face))))
@@ -1575,10 +1575,10 @@
 	(("C-M-i" . company-complete)
 	 ;;("<tab>" . company-indent-or-complete-common)
 	 :map company-active-map
-	 ("C-n" . company-select-next)
-	 ("C-p" . company-select-previous)
-	 ("C-j" . company-complete-selection)
-	 ("C-h" . nil))
+		("C-n" . company-select-next)
+		("C-p" . company-select-previous)
+		("C-j" . company-complete-selection)
+		("C-h" . nil))
 	:init
 	(setq company-backends
 				;; TODO: rethink backends order
@@ -1615,11 +1615,17 @@
 	:if (eq system-type 'gnu/linux)
 	:bind
 	(:map agent-shell-mode-map
-				("RET" . newline)
-				("M-n" . my/next-window)
-				("M-p" . my/previous-window)
-				("M-RET" . agent-shell-submit)
-				("C-c RET" . agent-shell-submit)))
+	  ("C-c p" . agent-shell-previous-input)
+		("C-c n" . agent-shell-next-input)
+	 :repeat-map my/agent-shell-repeat-map
+	  ("p" . agent-shell-previous-input)
+		("n" . agent-shell-next-input)))
+
+;				("RET" . newline)
+;				("M-n" . my/next-window)
+;				("M-p" . my/previous-window)
+;				("M-RET" . agent-shell-submit)
+;				("C-c RET" . agent-shell-submit)))
 
 ;; claude-code-ide.el
 (use-package claude-code-ide
